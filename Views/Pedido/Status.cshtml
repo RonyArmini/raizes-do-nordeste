@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Status do Pedido";
+}
+
+<h2 class="mb-4">Acompanhamento do Pedido</h2>
+
+<div class="status-box shadow-sm">
+    <h4>Status atual: <span id="statusPedido" class="text-primary">Recebido</span></h4>
+    <p class="mt-3">Acompanhe a evolução do seu pedido até a retirada.</p>
+
+    <div class="mt-3">
+        <button class="btn btn-warning" onclick="atualizarStatus()">
+            Atualizar Status
+        </button>
+    </div>
+</div>
+
+<script>
+    let etapa = 0;
+    const status = ["Recebido", "Em preparo", "Pronto para retirada"];
+
+    function atualizarStatus() {
+        if (etapa < status.length - 1) {
+            etapa++;
+            document.getElementById("statusPedido").innerText = status[etapa];
+        } else {
+            alert("O pedido já está pronto para retirada.");
+        }
+    }
+</script>

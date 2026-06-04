@@ -1,0 +1,46 @@
+﻿@model List<RaizesNordeste.Models.Produto>
+
+@{
+    ViewData["Title"] = "Cardápio";
+    var unidadeId = ViewBag.UnidadeId;
+}
+
+<h2 class="mb-4">Cardápio da Unidade</h2>
+
+@if (TempData["MensagemSucesso"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["MensagemSucesso"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+    </div>
+}
+
+<div class="row">
+    @foreach (var produto in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title">@produto.Nome</h4>
+                    <p class="text-muted">@produto.Categoria</p>
+                    <p>@produto.Descricao</p>
+                    <p><strong>Preço:</strong> R$ @produto.Preco.ToString("F2")</p>
+
+                    <a asp-controller="Pedido"
+                       asp-action="AdicionarCarrinho"
+                       asp-route-id="@produto.Id"
+                       asp-route-unidadeId="@unidadeId"
+                       class="btn btn-success">
+                        Adicionar ao Carrinho
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="mt-4">
+    <a asp-controller="Pedido" asp-action="Carrinho" class="btn btn-primary">
+        Ir para o Carrinho
+    </a>
+</div>

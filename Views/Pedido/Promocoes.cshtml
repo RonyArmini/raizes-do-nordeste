@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Promoções";
+}
+
+<h2 class="mb-4">Promoções e Campanhas</h2>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h4 class="card-title">Combo Nordestino</h4>
+                <p class="card-text">1 lanche + 1 bebida + 1 batata por R$ 25,00.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h4 class="card-title">Quarta da Sobremesa</h4>
+                <p class="card-text">Na compra de qualquer combo, ganhe 20% de desconto na sobremesa.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h4 class="card-title">Promoção Fidelidade</h4>
+                <p class="card-text">Clientes com pontos acumulados podem trocar por descontos especiais.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-controller="Pedido" asp-action="Unidades" class="btn btn-primary">
+        Iniciar Pedido
+    </a>
+</div>

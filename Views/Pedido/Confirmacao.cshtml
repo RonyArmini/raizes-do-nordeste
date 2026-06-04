@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Confirmação";
+    var numeroPedido = new Random().Next(1000, 9999);
+}
+
+<div class="text-center mt-5">
+    <h2 class="text-success">Pedido Confirmado com Sucesso!</h2>
+    <p class="mt-3">Seu pagamento foi aprovado.</p>
+    <p><strong>Número do pedido:</strong> #@numeroPedido</p>
+    <p>Status inicial: Recebido</p>
+
+    <div class="mt-4">
+        <a asp-controller="Pedido" asp-action="Status" class="btn btn-primary">
+            Acompanhar Pedido
+        </a>
+    </div>
+</div>

@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Raízes do Nordeste</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        :root {
+            --logo-size: 140px; /* 🔥 tamanho ideal (ajuste entre 90 e 140) */
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+
+        /* LOGO CENTRAL (TOPO) */
+        .logo-container {
+            text-align: center;
+            padding: 10px 0 5px 0; /* 🔥 reduz espaço */
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+            .logo-container img {
+                height: var(--logo-size);
+                width: auto;
+                transition: transform 0.3s ease;
+            }
+
+                /* 🔥 efeito leve ao passar o mouse (profissional) */
+                .logo-container img:hover {
+                    transform: scale(1.05);
+                }
+
+        /* MENU */
+        .navbar-custom {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .navbar-nav {
+            margin: 0 auto;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.2s ease;
+        }
+
+            /* 🔥 efeito hover no menu */
+            .nav-link:hover {
+                color: #2f6f4f;
+            }
+
+        /* HOME AJUSTE (evita espaço gigante) */
+        .home-container {
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🔥 LOGO CENTRALIZADA -->
+    <div class="logo-container">
+        <a asp-controller="Home" asp-action="Index">
+            <img src="~/images/logo.png" alt="Logo Raízes do Nordeste" />
+        </a>
+    </div>
+
+    <!-- MENU ABAIXO DA LOGO -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light navbar-custom">
+            <div class="container">
+
+                <button class="navbar-toggler mx-auto" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-center" id="menuPrincipal">
+                    <ul class="navbar-nav text-center">
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Pedido" asp-action="Unidades">Pedido</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Pedido" asp-action="Promocoes">Promoções</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Pedido" asp-action="Fidelidade">Fidelidade</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Privacy">Privacidade</a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO -->
+    <div class="container mt-4">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer class="border-top text-muted">
+        <div class="container">
+            © 2026 - Raízes do Nordeste | Sistema de pedidos multicanal
+        </div>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

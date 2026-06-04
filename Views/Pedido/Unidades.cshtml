@@ -1,0 +1,22 @@
+﻿@model List<RaizesNordeste.Models.Unidade>
+
+@{
+    ViewData["Title"] = "Seleção de Unidade";
+}
+
+<h2>Selecione a Unidade</h2>
+
+<div class="row">
+    @foreach (var unidade in Model)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card p-3">
+                <h4>@unidade.Nome</h4>
+                <p>Cidade: @unidade.Cidade</p>
+                <a asp-controller="Pedido" asp-action="Cardapio" asp-route-unidadeId="@unidade.Id" class="btn btn-primary">
+                    Escolher Unidade
+                </a>
+            </div>
+        </div>
+    }
+</div>

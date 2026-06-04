@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<h2 class="mb-4">Login do Cliente</h2>
+
+@if (TempData["MensagemCadastro"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["MensagemCadastro"]
+    </div>
+}
+
+<form asp-controller="Pedido" asp-action="Pagamento" method="get" onsubmit="return validarLGPD();">
+    <div class="mb-3">
+        <label class="form-label">E-mail</label>
+        <input type="email" class="form-control" name="email" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Senha</label>
+        <input type="password" class="form-control" name="senha" required />
+    </div>
+
+    <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" id="aceiteLgpd" />
+        <label class="form-check-label" for="aceiteLgpd">
+            Li e concordo com a Política de Privacidade
+        </label>
+    </div>
+
+    <div class="mb-3">
+        <small class="text-muted">
+            Seus dados serão utilizados apenas para autenticação, pedidos e benefícios do programa de fidelidade.
+        </small>
+    </div>
+
+    <button type="submit" class="btn btn-primary me-2">Entrar</button>
+
+    <a asp-controller="Pedido" asp-action="Cadastro" class="btn btn-outline-success">
+        Criar conta
+    </a>
+</form>
+
+<script>
+    function validarLGPD() {
+        const aceite = document.getElementById("aceiteLgpd");
+
+        if (!aceite.checked) {
+            alert("Você precisa aceitar a Política de Privacidade para continuar.");
+            return false;
+        }
+
+        return true;
+    }
+</script>

@@ -1,0 +1,69 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="home-container text-center">
+
+    <!-- TÍTULO -->
+    <h1 class="titulo-principal">Raízes do Nordeste</h1>
+
+    <p class="subtitulo">Sistema de pedidos multicanal</p>
+
+    <p class="descricao">
+        Peça pelo app, web ou totem com uma experiência simples, rápida e moderna.
+    </p>
+
+    <!-- BOTÕES -->
+    <div class="botoes mt-4">
+
+        <a asp-controller="Pedido" asp-action="Unidades" class="btn btn-success btn-lg m-2">
+            Iniciar Pedido
+        </a>
+
+        <a asp-controller="Pedido" asp-action="Promocoes" class="btn btn-warning btn-lg m-2">
+            Ver Promoções
+        </a>
+
+        <a asp-controller="Pedido" asp-action="Fidelidade" class="btn btn-outline-dark btn-lg m-2">
+            Fidelidade
+        </a>
+
+        <a asp-controller="Pedido" asp-action="Login" class="btn btn-outline-primary btn-lg m-2">
+            Login
+        </a>
+
+    </div>
+
+</div>
+
+<style>
+    .home-container {
+        margin-top: 40px;
+    }
+
+    .titulo-principal {
+        font-size: 42px;
+        font-weight: 700;
+        color: #2f6f4f;
+        margin-bottom: 10px;
+    }
+
+    .subtitulo {
+        font-size: 20px;
+        color: #555;
+        margin-bottom: 10px;
+    }
+
+    .descricao {
+        font-size: 16px;
+        color: #777;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .botoes .btn {
+        min-width: 180px;
+        font-weight: 600;
+        border-radius: 10px;
+    }
+</style>

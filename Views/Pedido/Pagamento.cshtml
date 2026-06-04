@@ -1,0 +1,61 @@
+﻿@model List<RaizesNordeste.Models.CarrinhoItem>
+
+@{
+    ViewData["Title"] = "Pagamento";
+    decimal total = Model.Sum(item => item.Preco * item.Quantidade);
+}
+
+<h2 class="mb-4">Pagamento</h2>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-warning">
+        Seu carrinho está vazio.
+    </div>
+
+    <a asp-controller="Pedido" asp-action="Unidades" class="btn btn-secondary">
+        Voltar ao Início
+    </a>
+}
+else
+{
+    <h4>Resumo do Pedido</h4>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.NomeProduto</td>
+                    <td>@item.Quantidade</td>
+                    <td>R$ @((item.Preco * item.Quantidade).ToString("F2"))</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4 class="mb-4">Total: R$ @total.ToString("F2")</h4>
+
+    <p>Escolha uma opção para simular o pagamento externo:</p>
+
+    <a asp-controller="Pedido" asp-action="Confirmacao" class="btn btn-success me-2">
+        Simular Pagamento Aprovado
+    </a>
+
+    <button type="button" class="btn btn-danger" onclick="simularRecusa()">
+        Simular Pagamento Recusado
+    </button>
+}
+
+<script>
+    function simularRecusa() {
+        alert("Pagamento recusado pelo sistema externo. Tente novamente ou escolha outra forma de pagamento.");
+    }
+</script>
